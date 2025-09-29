@@ -1,0 +1,16 @@
+---
+description: USE WHEN writing typescript
+alwaysApply: false
+---
+
+- Always add doc comments (jsdoc style) for new functions, types, modules, update when changing parameters or return types
+- Types: Prefer interfaces over type aliases for complex objects (e.g., interface User {}).
+- State Management: Use typed objects or React hooks like useState<T>().
+- Error Handling: Throw Error objects with messages: throw new Error('Descriptive message').
+- Advanced: Leverage discriminated unions for variant types (e.g., type Action = { type: 'LOAD' } | { type: 'ERROR', error: string }).
+- Avoid: Implicit 'any' types; always infer or specify.
+- React version is 19, this changes several considerations for things like effects, context
+- Yarn is the package manager across all apps
+- You should not run build commands, stick with tsc --noEmit or `<package manager> run typecheck` for verifications.
+- For CDK, please do not use wildcard imports, just import the required elements
+

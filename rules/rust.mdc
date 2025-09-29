@@ -1,0 +1,68 @@
+---
+alwaysApply: false
+---
+# Rust Rules
+
+- Always add doc comments /// for new functions, types, modules, update when changing parameters or return types.
+- Docstring for each function with a sentance or two to describe its purpose.
+- Error Handling: Prefer Result<T, E> over panic!. Avoid .unwrap().
+- Ownership: Follow borrow checker rules strictly. Use & for borrows, Arc for shared ownership in threads.
+- Performance: Use iterators over loops. Prefer Vec over arrays for dynamic sizes.
+- Common Patterns: Use enums for state machines. Implement traits for extensibility.
+- Security: Sanitize inputs with libraries like sanitizer if needed.
+- Pitfalls to Avoid: Don't clone unnecessarily; use references.
+- Never directly edit Cargo.toml to add dependencies. Use cargo add <package> and --features <feature>,<feature> if required.
+- Rust version is 1.89+ and Let chaining is now allowed
+- Do not put business logic into `mod.rs` use named files for each function or trait, leave struct definitions in `mod.rd` if that is the purpose of the module.
+
+@example:
+```rust
+use sanitizer::prelude::*;
+
+/// Fetches a user by their unique ID, sanitizing the user's name before returning.
+///
+/// # Arguments
+///
+/// * `user_id` - The unique identifier for the user.
+///
+/// # Returns
+///
+/// * `Ok(User)` if the user is found (with sanitized name).
+/// * `Err(UserError)` if the user is not found or an error occurs.
+fn get_user_by_id(users: &[User], user_id: u32) -> Result<User, UserError> {
+    let user = users.iter().find(|user| user.id == user_id)
+        .ok_or(UserError::NotFound)?;
+
+    // Sanitize the user's name using the sanitizer crate
+    let sanitized_name = user.name.sanitize();
+    Ok(User { id: user.id, name: sanitized_name })
+}
+
+#[derive(Debug, Clone)]
+struct User {
+    id: u32,
+    name: String,
+}
+
+#[derive(Debug)]
+enum UserError {
+    NotFound,
+}
+
+
+enum Channel { Stable(Semver), Beta }
+struct Semver { major: u32, minor: u32, patch: u32 }
+
+fn release_info() -> Channel {
+    Channel::Stable(Semver { major: 1, minor: 88, patch: 0 })
+}
+
+// Let chaining example
+if let Channel::Stable(v) = release_info()
+    && let Semver { major, minor, .. } = v
+    && major == 1
+    && minor == 88
+{
+    println!("`let_chains` was stabilized in this version");
+}
+```

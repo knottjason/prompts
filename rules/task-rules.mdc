@@ -1,0 +1,21 @@
+---
+alwaysApply: true
+---
+# TASKS
+
+## Planning Workflow
+
+- Always create/update a feature plan as a Markdown file ./tasks.md
+- When tasks are completed, they should be moved to the end of ./tasks-implemented.md
+- Structure: Include a multi-level checkbox TODO list for tasks/subtasks.
+- Example Format:
+
+- [ ] **Feature: [Name]**
+  - [ ] High-level task 1
+    - [ ] Subtask 1.1 (Rust impl)
+      - [ ] Sub-subtask 1.1.1
+    - [ ] Subtask 1.2 (TS integration)
+  - [ ] High-level task 2
+    - [ ] Subtask 2.1
+- Mutate the list: When tasks change, edit the file directly and check off completed items.
+- For new features: Start with this template and fill based on user query.

@@ -1,0 +1,82 @@
+---
+description: Integration testing guidelines for backend functionality without mocking
+globs: **/integ/**/*
+alwaysApply: true
+---
+
+# Integration Testing Guidelines
+
+## No Mocking Policy
+
+- **Use Real Backend Services**
+  - Tests must exercise actual backend endpoints, database operations, and external services
+  - Never mock database connections, API calls, or service dependencies
+  - Test against real implementations to catch integration bugs
+
+- **Test Environment Setup**
+  - Use test databases and staging environments for integration tests
+  - Configure real external service credentials for testing
+  - Ensure test data cleanup between test runs
+
+## Test Coverage Requirements
+
+- **Happy Path Testing**
+  - Verify successful execution of core user workflows
+  - Test normal data flow through the entire request lifecycle
+  - Confirm expected responses and side effects
+
+- **Not-Happy Path Testing**
+  - Test error conditions and edge cases
+  - Verify proper error handling and user feedback
+  - Test boundary conditions and invalid inputs
+  - Confirm system degradation doesn't cause cascading failures
+
+## Authentication & Authorization Testing
+
+- **Cross-User Data Access**
+  - Test attempts to access other users' protected resources
+  - Verify authentication middleware blocks unauthorized access
+  - Confirm users can only modify their own data
+  - Test token expiration and refresh scenarios
+
+- **Permission Boundaries**
+  - Verify role-based access control enforcement
+  - Test API endpoints with insufficient permissions
+  - Confirm audit logging of unauthorized access attempts
+
+## Real-Time Communication Testing
+
+- **WebSocket Message Isolation**
+  - Verify users only receive their own messages via WebSocket
+  - Test message filtering by user ID or session
+  - Confirm no message leakage between user sessions
+  - Validate connection authentication and cleanup
+
+- **Live Data Synchronization**
+  - Test real-time updates across multiple connections
+  - Verify message ordering and delivery guarantees
+  - Confirm proper handling of connection drops and reconnections
+
+## Test Data Management
+
+- **Realistic Test Data**
+  - Use production-like data volumes and structures
+  - Create test scenarios that mirror actual usage patterns
+  - Include diverse data types and edge cases
+
+- **Data Isolation**
+  - Ensure tests don't interfere with each other
+  - Implement proper test data cleanup
+  - Use unique identifiers for test resources
+
+## Performance & Reliability Testing
+
+- **Load and Concurrency**
+  - Test system behavior under concurrent user loads
+  - Verify database connection pooling and limits
+  - Confirm graceful degradation under resource constraints
+
+- **Error Recovery**
+  - Test system recovery from external service failures
+  - Verify proper retry mechanisms and circuit breakers
+  - Confirm data consistency after system recovery
