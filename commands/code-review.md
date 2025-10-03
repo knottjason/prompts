@@ -50,6 +50,7 @@ P3 - Recommendations, code quality, D.R.Y. opportunities
 
 - Code review status is kept in "code-review.md" in the root of the relevant package/app.
 - Make note of the status of files when starting
+- Include line number(s) in and for effected files/functions
 - If the user provides a git commit/history its status should be reset to 🚧
 - As you work through files, update the status and append notes to code-review.md. Recommnedations should go here, not in the agent output.
 - You can run the 'tree' command in the relevant package to determine which files should be included. Use .gitignore to see which files to ignore or just focus on the commited files.
